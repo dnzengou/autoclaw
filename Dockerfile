@@ -8,7 +8,7 @@ COPY site/openapi.json ./site/
 RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -trimpath -o /out/autoclaw .
 
 # Runtime stage
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache git ca-certificates curl python3 tini && \
     addgroup -S autoclaw && adduser -S autoclaw -G autoclaw
 
